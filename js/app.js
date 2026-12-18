@@ -156,28 +156,28 @@ function megaFor(pet) {
   return `<div class="mega"><div class="wrap">${gs.map(g => `<div><h4><a href="#c-${g.slug}">${esc(g.name)}</a></h4>${g.subs.length > 1 ? `<ul>${g.subs.map(s => `<li><a href="#s-${s.slug}">${esc(s.name)}</a></li>`).join('')}<li><a href="#c-${g.slug}"><b>All ${esc(g.name)}</b></a></li></ul>` : ''}</div>`).join('')}</div></div>`;
 }
 function chrome() {
-  $('#promo').innerHTML = `Buy 4, get 1 free on all <a href="#b-houdini-bites">Houdini Bites</a> treats`;
+  $('#promo').innerHTML = `<div class="wrap prow"><div class="pl only-d"><a href="#adopt">Adopt <span class="new">NEW</span></a><a href="#stores">${icon('pin', 'sr')}Store Locator</a><a href="#track">${icon('truck', 'sr')}Track Order</a></div><span class="pr">Buy 4, get 1 free on all <a href="#b-houdini-bites">Houdini Bites</a> treats</span></div>`;
   $('#header').innerHTML = `
-  <div class="ubar only-d"><div class="wrap">
-    <button class="ulink" data-open="pin">${icon('pin', 'sr')}Deliver to <b data-pin>${pincode ? esc(pincode) : 'Add pincode'}</b></button>
-    <div class="uright"><a href="#spa">Houdini Spa <span class="new">NEW</span></a><a href="#birthday-club">Birthday Club</a><a href="#contact">Help</a><a href="#account">${icon('user', 'sr')}Login / Sign up</a></div>
-  </div></div>
   <div class="wrap hbar">
     <button class="ib only-m" data-open="menu" aria-label="Open menu">${icon('menu')}</button>
     <a href="#home" class="logo" aria-label="Houdini Pets home"><i><svg viewBox="0 0 24 24"><path d="${IC.paw}"/></svg></i><span><b>Houdini</b> Pets</span></a>
-    <button class="searchbox" data-open="search">${icon('search')}<span>Search for food, toys, beds and more</span></button>
+    <button class="searchbox" data-open="search">${icon('search')}<span>Search for sweaters</span></button>
     <button class="ib only-m" data-open="search" aria-label="Search">${icon('search')}</button>
-    <a class="ib only-d" href="#wishlist" aria-label="Wishlist">${icon('heart')}<span class="count" data-count="wish"></span></a>
-    <button class="ib" data-open="cart" aria-label="Open bag">${icon('bag')}<span class="count" data-count="cart"></span></button>
+    <button class="hact only-d" data-open="pin">${icon('pin')}<span>Location<b data-pin>${pincode ? esc(pincode) : 'Add pincode'}</b></span></button>
+    <a class="hact" href="#wishlist" aria-label="Wishlist">${icon('heart')}<span class="only-d">Wishlist</span><span class="count" data-count="wish"></span></a>
+    <button class="hact" data-open="cart" aria-label="Open cart">${icon('bag')}<span class="only-d">Cart</span><span class="count" data-count="cart"></span></button>
+    <a class="btn sm login only-d" href="#account">Login / Sign up</a>
   </div>
   <button class="mpin only-m" data-open="pin">${icon('pin', 'sr')}Deliver to <b data-pin>${pincode ? esc(pincode) : 'Add pincode'}</b></button>
   <nav class="main only-d" aria-label="Main"><ul class="wrap">
-    <li><a href="#dogs" data-nav="dogs">Dogs</a>${megaFor('dogs')}</li>
-    <li><a href="#cats" data-nav="cats">Cats</a>${megaFor('cats')}</li>
-    <li><a href="#brands" data-nav="brands">Shop by Brand</a><div class="mega"><div class="wrap" style="grid-template-columns:repeat(4,minmax(0,1fr))">${[0, 1, 2, 3].map(c => `<ul>${BRANDS.filter((_, i) => i % 4 === c).map(b => `<li><a href="#b-${b.slug}">${esc(b.name)}</a></li>`).join('')}</ul>`).join('')}</div></div></li>
-    <li><a href="#adopt" data-nav="adopt">Adopt <span class="new">NEW</span></a></li>
-    <li style="margin-left:auto"><a href="#stores" data-nav="stores">${icon('pin', 'sr')}Store Locator</a></li>
-    <li><a href="#track" data-nav="track">${icon('truck', 'sr')}Track Order</a></li>
+    <li><a href="#dogs" data-nav="dogs">Dogs <i class="car"></i></a>${megaFor('dogs')}</li>
+    <li><a href="#cats" data-nav="cats">Cats <i class="car"></i></a>${megaFor('cats')}</li>
+    <li><a href="#brands" data-nav="brands">Brands <i class="car"></i></a><div class="mega"><div class="wrap" style="grid-template-columns:repeat(4,minmax(0,1fr))">${[0, 1, 2, 3].map(c => `<ul>${BRANDS.filter((_, i) => i % 4 === c).map(b => `<li><a href="#b-${b.slug}">${esc(b.name)}</a></li>`).join('')}</ul>`).join('')}</div></div></li>
+    <li><a href="#hub" data-nav="hub">Hub <i class="car"></i></a><div class="mega"><div class="wrap" style="grid-template-columns:repeat(4,minmax(0,1fr))"><ul><li><a href="#adopt">Adopt a Pet</a></li><li><a href="#foundation">Houdini Foundation</a></li></ul><ul><li><a href="#learn">Learn with Houdini</a></li><li><a href="#birthday-club">Birthday Club</a></li></ul><ul><li><a href="#stores">Store & Spa Locator</a></li><li><a href="#about">About Us</a></li></ul><ul><li><a href="#hub"><b>All of Houdini Hub</b></a></li></ul></div></div></li>
+    <li><a href="#spa" data-nav="spa">Spa <span class="new">NEW</span></a></li>
+    <li><a href="#offers" data-nav="offers">Offer Zone <span class="otag">40% OFF</span></a></li>
+    <li><a href="#franchise" data-nav="franchise">Become a Franchisee</a></li>
+    <li class="nbr"><a href="#b-houdini">Houdini</a><a href="#b-houdini-bites">Houdini Bites</a><a href="#b-meowdini">Meowdini</a></li>
   </ul></nav>`;
 
   const accPet = pet => GROUPS.filter(g => g.pet === pet).map(g => g.subs.length > 1
@@ -200,29 +200,30 @@ function chrome() {
   const pops = ['Dog food:c-dog-food', 'Cat food:c-cat-food', 'Puppy food:s-puppy-food', 'Harnesses:s-harnesses', 'Collars:s-collars', 'Leashes:s-leashes', 'Dog beds:s-beds', 'Dog toys:c-dog-toys', 'Chew toys:s-chew-toys', 'Interactive toys:s-interactive-toys', 'Dog treats:c-dog-treats', 'Cat treats:c-cat-treats', 'Dog sweaters:s-sweaters', 'Dog jackets:s-jackets', 'Bandanas:s-bow-ties', 'Dog bowls:s-bowls', 'Cat litter:s-litter', 'Cat trees:s-trees-scratchers', 'Cat toys:c-cat-toys', 'Shampoo:s-shampoo', 'Tick shampoo:s-tick-flea', 'Brushes & combs:s-brushes-combs', 'Crates & carriers:s-crates-carriers', 'Name tags:s-personalised', 'Pet mats:s-mats', 'Gift cards:c-dog-gift-cards', 'Offers:offers', 'Spa near me:spa', 'Pet store near me:stores'];
   $('#footer').innerHTML = `<div class="wrap">
     <div class="fgrid">
-      <div class="fbrand" style="grid-column:1/-1;max-width:380px"><a href="#home" class="logo"><i><svg viewBox="0 0 24 24"><path d="${IC.paw}"/></svg></i><span><b>Houdini</b> Pets</span></a>
-        <p>Food, treats, toys, beds and walk gear for dogs and cats, with grooming and vet visits at home.</p>
-        <form class="news" data-form="news"><input type="email" id="f-news" required placeholder="Your email for tips and offers" aria-label="Email"><button class="btn sm">Join</button></form>
-        <p class="ok" data-ok="news" hidden style="color:var(--mustard);margin-top:10px">Thanks. Sign-ups start working once the store goes live.</p>
-      </div>
       <div><h5>Shop by pet</h5><ul><li><a href="#dogs">Dogs</a></li><li><a href="#cats">Cats</a></li><li><a href="#puppies">Puppies</a></li><li><a href="#kittens">Kittens</a></li><li><a href="#small-animals">Small Animals</a></li></ul></div>
-      <div><h5>Customer care</h5><ul><li><a href="#track">Track Your Order</a></li><li><a href="#contact">Contact Us</a></li><li><a href="#returns">Return & Exchange</a></li><li><a href="#shipping">Shipping & Delivery</a></li><li><a href="#privacy">Privacy Policy</a></li><li><a href="#terms">Terms of Use</a></li><li><a href="#faq">FAQs</a></li></ul></div>
-      <div><h5>Partner with us</h5><ul><li><a href="#franchise">Become a Franchisee</a></li><li><a href="#contact">Sell your brand with us</a></li><li><a href="#contact">Corporate gifting</a></li>${own}<li><a href="#brands">All brands</a></li></ul></div>
-      <div><h5>World of Houdini</h5><ul><li><a href="#about">About Us</a></li><li><a href="#about">Awards</a></li><li><a href="#stores">Store Locator</a></li><li><a href="#hub">Houdini App</a></li><li><a href="#spa">Houdini Spa</a></li><li><a href="#birthday-club">Birthday Club</a></li><li><a href="#adopt">Adopt a Pet</a></li><li><a href="#foundation">Houdini Foundation</a></li><li><a href="#about">Customer Love</a></li><li><a href="#learn">Community & Blog</a></li><li><a href="#contact">Join the Family</a></li></ul></div>
+      <div><h5>Customer care</h5><ul><li><a href="#track">Track Your Order</a></li><li><a href="#contact">Contact Us</a></li><li><a href="#returns">Return & Exchange</a></li><li><a href="#shipping">Shipping & Delivery</a></li><li><a href="#privacy">Privacy Policy</a></li><li><a href="#terms">Terms of Use</a></li><li><a href="#faq">FAQs</a></li><li><a href="#franchise">Houdini Franchise</a></li></ul></div>
+      <div><h5>House of Houdini</h5><ul>${own}<li><a href="#brands">All brands</a></li></ul></div>
+      <div><h5>The world of Houdini</h5><ul><li><a href="#about">About Us</a></li><li><a href="#stores">Store Locator</a></li><li><a href="#hub">Houdini App</a></li><li><a href="#spa">Houdini Spa <span class="new">NEW</span></a></li><li><a href="#birthday-club">Birthday Club</a></li><li><a href="#adopt">Adopt a Pet <span class="new">NEW</span></a></li><li><a href="#foundation">Houdini Foundation</a></li><li><a href="#learn">Community & Blog</a></li></ul></div>
+      <div class="fjoin"><h5>Join the family</h5><p>Care tips, new arrivals and members-only offers in your inbox.</p>
+        <form class="news" data-form="news"><input type="email" id="f-news" required placeholder="Enter your email" aria-label="Email"><button class="btn">Subscribe</button></form>
+        <p class="ok" data-ok="news" hidden style="color:var(--mustard);margin-top:10px">Thanks. Sign-ups start working once the store goes live.</p></div>
     </div>
-    <div class="perks">
-      <div class="perk">${icon('truck')}Free shipping on orders above ₹999</div>
-      <div class="perk">${icon('ret')}Free returns within 7 days</div>
-      <div class="perk">${icon('tag')}Best deals, every week</div>
-      <div class="perk">${icon('chat')}Customer care, Mon to Sat, 10 AM to 7 PM</div>
-    </div>
-    <div class="pop"><b>Popular searches</b>${pops.map(x => { const [t, h] = x.split(':'); return `<a href="#${h}">${esc(t)}</a>`; }).join(' · ')}
-      <b>Shop by breed</b>${BREEDS.map(b => `<a href="#breed-${slug(b)}">${esc(b)}</a>`).join(' · ')}</div>
-    <div class="fbottom"><div><b>Head office</b><p>Your registered office address goes here.</p></div>
-      <div><b>Get the Houdini Pets app</b><div class="appbtns"><a href="#hub" class="appbtn">${icon('phone', 'sr')}App Store</a><a href="#hub" class="appbtn">${icon('phone', 'sr')}Google Play</a></div></div></div>
-    <div class="copy"><span>© 2026 Houdini Pets. All rights reserved.</span>
-      <div class="social"><a href="#home" aria-label="Instagram">${icon('ig')}</a><a href="#home" aria-label="YouTube">${icon('yt')}</a><a href="#home" aria-label="LinkedIn">${icon('li')}</a><a href="#home" aria-label="Facebook">${icon('fb')}</a></div></div>
-  </div>`;
+  </div>
+  <div class="perks wrap">
+    <div class="perk"><b>Free shipping</b><span>On all orders above ₹999</span></div>
+    <div class="perk"><b>Free returns</b><span>Within 7 days</span></div>
+    <div class="perk"><b>Best deals</b><span>On pet care products</span></div>
+    <div class="perk"><b>Customer care</b><span>Mon to Sat, 10 AM to 7 PM</span></div>
+  </div>
+  <div class="wrap">
+    <div class="pop"><h5>Popular searches</h5><p>${pops.map(x => { const [t, h] = x.split(':'); return `<a href="#${h}">${esc(t)}</a>`; }).join('<i>|</i>')}</p>
+      <h5>Shop by breed</h5><p>${BREEDS.map(b => `<a href="#breed-${slug(b)}">${esc(b)}</a>`).join('<i>|</i>')}</p></div>
+    <div class="fbottom"><div><b>Head office address</b><p>Your registered office address goes here.</p></div>
+      <div><b>Download the Houdini Pets app</b><div class="appbtns"><a href="#hub" class="appbtn">${icon('phone', 'sr')}App Store</a><a href="#hub" class="appbtn">${icon('phone', 'sr')}Google Play</a></div></div>
+      <div><b>Follow us on</b><div class="social"><a href="#home" aria-label="Instagram">${icon('ig')}</a><a href="#home" aria-label="YouTube">${icon('yt')}</a><a href="#home" aria-label="LinkedIn">${icon('li')}</a><a href="#home" aria-label="Facebook">${icon('fb')}</a></div></div></div>
+  </div>
+  <div class="copy">© 2026 Houdini Pets. All rights reserved.</div>
+  <div id="fseo"></div>`;
   paintCounts();
 }
 
@@ -273,91 +274,117 @@ function closeLayers() { $$('.drawer.on,.sheet.on,.srch.on').forEach(e => e.clas
 /* ---------- views ---------- */
 const pick = names => names.map(n => P.find(p => p.name === n)).filter(Boolean);
 let quickTab = 'cat-toys';
-const QUICK = [['cat-toys', 'Cat Toys'], ['litter-trays', 'Litter Trays'], ['cat-treats', 'Cat Treats'], ['cat-beds-sub', 'Cat Beds']];
+const QUICK = [['cat-toys', 'Cat Toys', 'yarn'], ['litter-trays', 'Litter Trays', 'litter'], ['cat-treats', 'Cat Treats', 'fish'], ['cat-beds-sub', 'Cat Beds', 'bed']];
 const quickItems = () => quickTab === 'cat-treats' ? P.filter(p => p.group.slug === 'cat-treats') : quickTab === 'cat-toys' ? P.filter(p => p.group.slug === 'cat-toys') : P.filter(p => p.sub.slug === quickTab || (quickTab === 'cat-beds-sub' && /cat-tents|cat-beds-sub/.test(p.sub.slug)));
 
 function viewHome() {
-  const love = pick(['Snuffle Mat', 'No-Pull Front Clip Harness', 'Round Donut Bed', 'Deshedding Tool', 'Chicken Bone Broth Gravy', 'Cardboard Scratcher Lounge', 'Slow Feeder Bowl', 'Signature Snooze Bed, Velvet', 'Creamy Lickable Tuna, Pack of 4', 'Chicken Jerky Strips']);
-  const deals = [['Daily Dental Chews', 'From ₹299', 'dental-chews', 'bone'], ['Winter Knits', 'From ₹699', 'sweaters', 'shirt'], ['Yak Milk Chews', 'From ₹349', 'natural-treats', 'bone'], ['Bakery Biscuits', 'Up to 20% off', 'biscuits', 'bone'], ['Fresh Meals', 'From ₹189', 'fresh-meals', 'bowl']];
-  const bigger = ['tailwise', 'kibble-kraft', 'snoutbox', 'furrow-co', 'trailtails', 'whiskerwell'];
-  const nutrition = [['Fresh Meals', 'From ₹189', 's-fresh-meals', 'bowl'], ['Supplements', 'For everyday wellness', 's-supplements', 'plus'], ['Dehydrated Treats', 'From ₹349', 's-natural-treats', 'bone'], ['Gravy & Toppers', 'From ₹99', 's-food-toppers', 'bowl']];
-  const faves = [['Mochi the Moose', 'Squeaky plush, ₹549'], ['Biscuit Bear', 'Crinkle plush, ₹499'], ['Juniper Fox', 'Rope-tail plush, ₹499'], ['Nimbus Seal', 'Floating plush, ₹449']];
-  const catEss = [['Wet Food', 'Soft textures they lick clean', 's-cat-wet-food', 'fish'], ['Kitten Food', 'Easy-to-digest recipes', 's-kitten-food', 'fish'], ['Adult Food', 'Complete and balanced', 's-cat-dry-food', 'fish'], ['Grain Free', 'No corn, wheat or soy', 's-cat-grain-free', 'fish']];
-  const hub = [['Adopt a Pet', 'Meet rescues looking for a home', 'adopt', 'c-peach'], ['Houdini Foundation', 'Feeding and care for street animals', 'foundation', 'c-sage'], ['Learn with Houdini', 'Vet-checked tips and guides', 'learn', 'c-sky'], ['Store & Spa Locator', 'Find us near you', 'stores', 'c-sand'], ['Houdini Spa <span class="new">NEW</span>', 'Grooming at home or in store', 'spa', 'c-mustard'], ['Offer Zone', 'Up to 40% off this week', 'offers', 'c-rose'], ['Become a Franchisee', 'Open a Houdini store near you', 'franchise', 'c-peach']];
-  const stories = ['Our first store, the day it opened', 'A morning with the spa team', 'How we test every toy', 'Meet the shop dogs'];
+  const arrow = icon('arrow', 'a');
+  const go = (t, h) => `<span class="go">${esc(t)} ${arrow}</span>`;
   const slides = [
-    ['mustard', 'Houdini Pets', 'All their favourite things, delivered today.', 'Food, treats, beds and walk gear, plus grooming and vet visits at home.', [['Shop for dogs', 'dogs'], ['Shop for cats', 'cats']], 'dog'],
+    ['mustard', 'Houdini Pets', 'All their favourite things, delivered today.', 'Use code HELLO10 for 10% off your first order.', [['Shop now', 'dogs']], 'dog'],
     ['orange', "Winter '26", 'Warm knits for chilly walks.', 'Sweaters, jackets and heated mats for the cold months.', [["Shop Winter '26", 'new']], 'shirt'],
     ['peach', 'Houdini Spa', 'Grooming at home, from ₹799.', 'A bath, trim and nail clip without leaving the house.', [['Book a session', 'spa']], 'brush'],
     ['dark', 'Offer Zone', 'Up to 40% off this week.', 'Deals on food, treats and toys from brands they love.', [['See all offers', 'offers']], 'tag']
   ];
+  const circles = [['Sweaters', 's-sweaters', 'shirt'], ['Sweatshirts', 's-sweatshirts', 'shirt'], ['Houdini', 'b-houdini', 'paw'], ['Dog Toys', 'c-dog-toys', 'ball'], ['Dog Treats', 'c-dog-treats', 'bone'], ['Cat Treats', 'c-cat-treats', 'fish'], ['Dog Bowls', 'c-dog-bowls', 'bowl'], ['Cat Toys', 'c-cat-toys', 'yarn']];
+  const coupons = [['c1', 150, 1499, 'HOUDINI150'], ['c2', 300, 2999, 'WAGS300'], ['c3', 500, 4999, 'PURR500']];
+  const winter = [['Sweaters', 's-sweaters'], ['Jackets', 's-jackets'], ['Sweatshirts', 's-sweatshirts'], ['T-Shirts', 's-tshirts-dresses']];
+  const superfoods = pick(['Chicken Jerky Strips', 'Chicken Bone Broth Gravy', 'Paneer & Veggie Topper', 'Fish Flakes Topper']);
+  const sf = superfoods.length === 4 ? superfoods : P.filter(p => p.group.slug === 'dog-treats').slice(0, 4);
+  const bigger = ['tailwise', 'kibble-kraft', 'snoutbox', 'furrow-co', 'trailtails', 'whiskerwell'];
+  const nutrition = [['Fresh Meals', 189, 's-fresh-meals', 'bowl'], ['Supplements', 249, 's-supplements', 'plus'], ['Natural Treats', 149, 's-natural-treats', 'bone'], ['Gravy & Toppers', 99, 's-food-toppers', 'bowl']];
+  const faves = [['Plush toys', 's-plush-toys', 'f1'], ['Beds', 's-beds', 'f2'], ['Blankets', 's-blankets', 'f3'], ['Raincoats', 's-raincoats', 'f4']];
+  const catEss = [['Wet & dry food', 'c-cat-food', 'fish'], ['Chewy & creamy treats', 'c-cat-treats', 'fish'], ['Odour-free litter', 's-litter', 'litter']];
+  const meals = [['Wet food', 'Soft chunks and pâté', 's-cat-wet-food'], ['For kittens', 'Gentle first recipes', 's-kitten-food'], ['For adults', 'Complete and balanced', 's-cat-grain-free'], ['Dry food', 'Crunchy everyday kibble', 's-cat-dry-food']];
+  const kinds = [['Snug as a cuddle', 'All-new t-shirts', 's-tshirts-dresses', 'shirt'], ['Walk in style', 'Harnesses for every size', 's-harnesses', 'leash'], ['Nap o\'clock', 'Beds they won\'t leave', 's-beds', 'bed'], ['Climb, scratch, repeat', 'Cat trees and scratchers', 's-trees-scratchers', 'tree']];
+  const app = [['₹300 off your first app order', 'On orders above ₹1,499'], ['₹500 off your first spa booking', 'Book a groom from the app'], ['New drops, better offers', 'See them on the app first'], ['Download the app', 'On iPhone and Android']];
+  const stories = ['Our first store, the day it opened', 'A morning with the spa team', 'How we test every toy', 'Meet the shop dogs'];
+  const guides = GUIDES.slice(0, 4);
   return `
-  <section class="bnr"><div class="wrap"><div class="slides scroll" id="bnr">${slides.map(([c, k, h, p, btns, ic], i) => `<div class="slide s-${c}"><div class="txt"><span class="kicker">${esc(k)}</span>${i ? `<h2>${esc(h)}</h2>` : `<h1>${esc(h)}</h1>`}<p>${esc(p)}</p><div class="btns">${btns.map(([t, hh], j) => `<a class="btn${j ? ' ghost' : ''}" href="#${hh}">${esc(t)}</a>`).join('')}</div></div>${ph('Banner image', ic, i)}</div>`).join('')}</div>
-    <div class="dots">${slides.map((_, i) => `<button data-slide="${i}" aria-label="Show banner ${i + 1}"${i ? '' : ' aria-current="true"'}></button>`).join('')}</div></div></section>
+  <section class="bnr"><div class="wrap"><div class="bwrap"><div class="slides scroll" id="bnr">${slides.map(([c, k, h, p, btns, ic], i) => `<div class="slide s-${c}"><div class="txt"><span class="kicker">${esc(k)}</span>${i ? `<h2>${esc(h)}</h2>` : `<h1>${esc(h)}</h1>`}<p>${esc(p)}</p><div class="btns">${btns.map(([t, hh]) => `<a class="btn" href="#${hh}">${esc(t)}</a>`).join('')}</div></div>${ph('Banner image', ic, i)}</div>`).join('')}</div>
+    <button class="barr prev only-d" data-sdir="-1" aria-label="Previous banner"><svg viewBox="0 0 24 24" style="transform:rotate(180deg)"><path d="${IC.arrow}"/></svg></button><button class="barr next only-d" data-sdir="1" aria-label="Next banner">${icon('arrow')}</button>
+    <div class="dots">${slides.map((_, i) => `<button data-slide="${i}" aria-label="Show banner ${i + 1}"${i ? '' : ' aria-current="true"'}></button>`).join('')}</div></div></div></section>
 
-  <section class="sec"><div class="wrap">${secHead('Your pet will love these', '', railNav('love'))}<div id="love">${rail(love)}</div></div></section>
+  <section class="ccirc"><div class="wrap"><div class="scroll crow">${circles.map(([t, h, ic], i) => `<a class="cc" href="#${h}">${ph('', ic, i)}<span>${esc(t)}</span></a>`).join('')}</div></div></section>
 
-  <section class="sec"><div class="wrap">${secHead('Brands in spotlight', '', '<a class="link" href="#brands">All brands ' + icon('arrow', 'a') + '</a>')}
-    <div class="brands">${BRANDS.slice(0, 10).map(b => `<a class="btile" href="#b-${b.slug}"><span class="bn">${esc(b.name)}</span><span class="muted" style="font-size:14px">${esc(b.tag)}</span><span class="deal">${esc(b.deal)}</span></a>`).join('')}</div></div></section>
+  <section class="sec"><div class="wrap">${secHead('Who are we shopping for today?')}
+    <div class="who"><a href="#dogs" class="whot">${ph('Dogs', 'dog', 0)}<b>Doggos, puppies & senior pups ${arrow}</b></a><a href="#cats" class="whot">${ph('Cats', 'cat', 2)}<b>Cats, kittens & senior cats ${arrow}</b></a></div></div></section>
 
-  <section class="sec"><div class="wrap">${secHead('Houdini Hub', 'Everything beyond the shop.')}
-    <div class="hub">${hub.map(([t, s, h, c]) => `<a class="hubc ${c}" href="#${h}"><div><b>${t}</b><br><span>${s}</span></div><span class="link">Explore ${icon('arrow', 'a')}</span></a>`).join('')}</div></div></section>
+  <section class="sec"><div class="wrap">${secHead('Coupons for you')}
+    <div class="scroll coups">${coupons.map(([c, off, min, code]) => `<button class="coup ${c}" data-copy="${code}" aria-label="Copy code ${code}"><span class="pct">%</span><span><b>Get ₹${off} off on orders above ${inr(min)}</b><small>Use code: ${code} | Website exclusive</small></span></button>`).join('')}</div></div></section>
 
-  <section class="sec"><div class="wrap"><div class="band orange split"><div><span class="kicker" style="color:#FFE2B8">New season</span><h2 style="margin-top:10px">Winter '26 is here.</h2><p style="margin:12px 0 0;font-size:18px">Knits, puffers and warm beds for chilly mornings.</p></div>
-    <div class="wlinks"><a href="#s-sweaters">Shop sweaters</a><a href="#s-jackets">Shop jackets</a><a href="#s-sweatshirts">Shop sweatshirts</a><a href="#s-tshirts-dresses">Shop t-shirts</a><a href="#new">See all new</a></div></div></div></section>
+  <section class="sec"><div class="wrap">${secHead("Winter '26 is here")}
+    <div class="scroll q4">${winter.map(([t, h], i) => `<a class="tall" href="#${h}">${ph(t, 'shirt', i)}<span class="cap">Shop ${esc(t.toLowerCase())} ${arrow}</span></a>`).join('')}</div></div></section>
 
-  <section class="sec"><div class="wrap">${secHead('This week\'s treat deals', '', '<a class="link" href="#c-dog-treats">Shop dog treats ' + icon('arrow', 'a') + '</a>')}
-    <div class="scroll">${deals.map(([t, s, h, ic], i) => `<a class="tile" style="width:min(60vw,240px)" href="#s-${h}">${ph(t, ic, i)}<div class="tt"><b>${t}</b><span style="color:var(--orange);font-weight:800">${s}</span></div></a>`).join('')}</div></div></section>
+  <section class="tint"><div class="wrap sfood">
+    <a class="sfban" href="#b-houdini-bites">${ph('Promo banner', 'bone', 1)}<div class="sfcap"><span class="kicker">Houdini Bites</span><b>Buy 4, get 1 free on every treat</b></div></a>
+    <div class="sfr"><h2 class="h2">Seasonal superfoods</h2><p class="sub">Starting at ₹99</p>
+      <div class="sfgrid">${sf.map(p => `<a class="sfp" href="#p-${p.id}">${ph(p.name, p.icon, p.tint)}<b>${esc(p.name)}</b><span class="tagp">Starts at ${inr(p.price)}</span></a>`).join('')}</div>
+      <a class="btn" href="#c-dog-treats">Shop dog treats ${arrow}</a></div>
+  </div></section>
 
   <section class="sec"><div class="wrap">${secHead('Brands on bigger deals')}
-    <div class="tiles t3">${bigger.map((s, i) => `<a class="tile" href="#b-${s}">${ph(BRAND[s].name, 'tag', i)}<div class="tt"><b>${esc(BRAND[s].name)}</b><span>${esc(BRAND[s].deal)}</span><span class="link" style="margin-top:6px">Shop now ${icon('arrow', 'a')}</span></div></a>`).join('')}</div></div></section>
+    <div class="scroll baubles">${bigger.map((s, i) => `<a class="bau b${i % 6}" href="#b-${s}"><span class="ball"><b>${esc(BRAND[s].name)}</b><em>${esc(BRAND[s].deal)}</em></span><span class="go">Shop now</span></a>`).join('')}</div></div></section>
 
-  <section class="sec"><div class="wrap">${secHead('Made with canine nutritionists', 'Recipes planned around your dog\'s age, size and activity.')}
-    <div class="tiles t4">${nutrition.map(([t, s, h, ic], i) => `<a class="tile" href="#${h}">${ph(t, ic, i + 1)}<div class="tt"><b>${t}</b><span>${s}</span></div></a>`).join('')}</div></div></section>
+  <section class="sec"><div class="wrap"><h2 class="h2 ctr">Why choose us?</h2>
+    <div class="why">${ph('Brand image', 'dog', 2)}<div class="whyr">${[['spark', 'No added preservatives', 'Our own recipes skip artificial preservatives.'], ['bowl', 'Real, natural ingredients', 'Meat, grains and veggies you can read on the label.'], ['heart', 'Made with care', 'Planned with pet nutrition experts and tested by our own pets.']].map(([ic, t, s]) => `<div class="whyc">${icon(ic, 'pi')}<b>${t}</b><span>${s}</span></div>`).join('')}</div></div></div></section>
 
-  <section class="sec"><div class="wrap">${secHead('Meet your winter faves', 'Four new plush friends for the cold months.')}
-    <div class="tiles t4">${faves.map(([t, s], i) => `<a class="tile" href="#s-plush-toys">${ph(t, 'paw', i + 2)}<div class="tt"><b>${t}</b><span>${s}</span></div></a>`).join('')}</div></div></section>
+  <section class="sec"><div class="wrap">${secHead('Formulated by canine nutritionists')}
+    <div class="scroll q4">${nutrition.map(([t, from, h, ic], i) => `<a class="ncard" href="#${h}">${ph(t, ic, i + 1)}<span class="lab">${esc(t)}</span><b>Starting at ${inr(from)}</b>${go('Shop now')}</a>`).join('')}</div></div></section>
+
+  <section class="sec"><div class="wrap">${secHead('Meet your winter faves')}
+    <div class="scroll q4">${faves.map(([t, h, c], i) => `<a class="tall ${c}" href="#${h}">${ph(t, 'paw', i + 2)}<span class="cap">Shop ${esc(t.toLowerCase())} ${arrow}</span></a>`).join('')}</div></div></section>
+
+  <section class="sec"><div class="wrap"><button class="express" data-open="pin">${icon('truck', 'pi')}<span><b>Get 3,000+ products delivered within 2 hours from your nearest store</b><small>In selected cities. Add your pincode to check.</small></span></button></div></section>
 
   <section class="sec"><div class="wrap">${secHead('Essentials for every cat')}
-    <div class="tiles t4">${catEss.map(([t, s, h, ic], i) => `<a class="tile" href="#${h}">${ph(t, ic, i)}<div class="tt"><b>${t}</b><span>${s}</span></div></a>`).join('')}</div></div></section>
+    <div class="ess">${catEss.map(([t, h, ic], i) => `<a class="esst" href="#${h}">${ph(t, ic, i)}<span class="row"><b>${esc(t)}</b><i class="rb">${arrow}</i></span></a>`).join('')}</div></div></section>
 
-  <section class="sec"><div class="wrap">${secHead('Quick add-to-bag')}
-    <div class="tabs">${QUICK.map(([k, l]) => `<button class="chip" data-quick="${k}" aria-pressed="${k === quickTab}">${l}</button>`).join('')}</div>
-    <div data-quick-box>${rail(quickItems(), p => card(p, { add: true }))}</div></div></section>
+  <section class="sec"><div class="wrap">${secHead('Complete meals for cats')}
+    <div class="scroll q4">${meals.map(([t, s, h], i) => `<a class="ncard" href="#${h}">${ph(t, 'fish', i)}<span class="lab red">${esc(t)}</span><b>${esc(s)}</b>${go('Shop now')}</a>`).join('')}</div></div></section>
 
-  <section class="sec"><div class="wrap">${secHead('Winter care for your pets', '', '<a class="link" href="#learn">All guides ' + icon('arrow', 'a') + '</a>')}
-    ${rail(GUIDES.slice(0, 4), g => `<a class="guide" href="#g-${g.id}">${ph(g.title, g.pet === 'Cats' ? 'cat' : 'dog', 3)}<div class="tt"><span class="kicker">${g.pet}</span><b>${esc(g.title)}</b><span class="muted">${g.tips} tips · ${g.read} min read</span></div></a>`)}</div></section>
+  <section class="sec"><div class="wrap">${secHead('Quick add-to-carts!', '', railNav('quickr'))}
+    <div class="tabs qtabs">${QUICK.map(([k, l, ic]) => `<button class="qtab" data-quick="${k}" aria-pressed="${k === quickTab}">${icon(ic)}${l}</button>`).join('')}</div>
+    <div data-quick-box id="quickr">${rail(quickItems(), p => card(p, { add: true }))}</div></div></section>
 
-  <section class="sec"><div class="wrap"><div class="band dark split"><div><span class="kicker" style="color:var(--mustard)">The Houdini Pets app</span><h2 style="margin-top:10px">New drops and better offers, first on the app.</h2><p style="margin:12px 0 0;color:#D6C7B6">Reorder their food in two taps and track every delivery live.</p></div>
-    <div class="offers"><div class="offer"><b>₹300 off</b>Your first app order above ₹1,499</div><div class="offer"><b>₹500 off</b>Your first spa booking, no minimum</div><a class="btn" href="#hub" style="grid-column:1/-1">Get the app</a></div></div></div></section>
+  <section class="sec"><div class="wrap"><a class="bday" href="#birthday-club"><span class="bunting" aria-hidden="true"></span><span class="pill">Join the Birthday Club!</span><b>A free treat box and 15% off in their birthday month</b><span class="go">Sign up ${arrow}</span></a></div></section>
+
+  <section class="sec"><div class="wrap">${secHead('Winter care for your pets', '', '<a class="link" href="#learn">All guides ' + arrow + '</a>')}
+    <div class="scroll q4">${guides.map((g, i) => `<a class="care k${i}" href="#g-${g.id}"><b>${esc(g.title)}</b><span>By Houdini editorial · For ${esc(g.pet.toLowerCase())}</span><span class="tips">${g.tips} tips ${arrow}</span></a>`).join('')}</div></div></section>
+
+  <section class="sec"><div class="wrap">${secHead('For every kind of pet', '', railNav('kinds'))}
+    <div id="kinds"><div class="scroll peek">${kinds.map(([t, s, h, ic], i) => `<a class="kind" href="#${h}">${ph('Banner image', ic, i + 1)}<span class="kt"><b>${esc(t)}</b><span>${esc(s)}</span><span class="btn sm">Shop now</span></span></a>`).join('')}</div></div></div></section>
+
+  <section class="sec"><div class="wrap">${secHead('Get the app!')}
+    <div class="scroll q4">${app.map(([t, s], i) => `<a class="acard" href="#hub">${ph('App image', 'phone', i)}<b>${esc(t)}</b><span>${esc(s)}</span></a>`).join('')}</div></div></section>
 
   <section class="sec"><div class="wrap">${secHead('Explore the world of Houdini')}
-    ${rail(stories, (s, i) => `<div class="story">${ph('Video', 'play', 0)}<b>${esc(s)}</b></div>`)}</div></section>
+    <div class="scroll q4">${stories.map(s => `<div class="story">${ph('Video', 'play', 0)}<span class="playb">${icon('play')}</span><b>${esc(s)}</b></div>`).join('')}</div></div></section>
 
-  <section class="sec"><div class="wrap"><div class="band mustard split"><div><h2>Join the Houdini family</h2><p style="margin:10px 0 0;font-size:18px">Care tips, new arrivals and members-only offers in your inbox.</p></div>
-    <div><form class="news" data-form="news2"><input type="email" id="f-news2" required placeholder="Your email" aria-label="Email"><button class="btn">Subscribe</button></form><p class="ok" data-ok="news2" hidden style="margin-top:12px">Thanks. Sign-ups start working once the store goes live.</p></div></div></div></section>
+  <section class="sec"><div class="wrap"><div class="appbox">
+    <div class="abl"><h2 class="h2">Get the app today</h2><p>Use this code on your first app order:</p><button class="code" data-copy="APP300">APP300</button>
+      <ul><li>${icon('tag', 'sr')}₹300 off your first app order</li><li>${icon('truck', 'sr')}Live order tracking</li><li>${icon('spark', 'sr')}Early access to new drops</li></ul></div>
+    <div class="abq">${ph('QR code', 'grid', 4, 'qr')}<a class="btn" href="#hub">Scan & get the app</a></div>
+    ${ph('Pets image', 'paw', 1, 'abimg')}
+  </div></div></section>
 
-  <section class="sec"><div class="wrap">${secHead('Our vision', 'What we want every pet parent to feel.')}
-    <div class="pillars">
-      <div class="pillar">${icon('spark', 'pi')}<b>Thoughtful products</b><p>Food, toys and gear we would happily use for our own pets, and nothing we wouldn't.</p></div>
-      <div class="pillar">${icon('heart', 'pi')}<b>Partners in pet parenting</b><p>Groomers, vets and guides on call, so no question goes unanswered.</p></div>
-      <div class="pillar">${icon('bowl', 'pi')}<b>A meal for a stray</b><p>Every order helps the Houdini Foundation feed street dogs and cats.</p></div>
-    </div></div></section>
-
-  ${awardsBand()}
-
-  <section class="sec"><div class="wrap">${secHead('Shop by pet')}<div class="petrow">${[['Dogs', 'dogs', 'dog'], ['Cats', 'cats', 'cat'], ['Puppies', 'puppies', 'paw'], ['Kittens', 'kittens', 'yarn'], ['Small Animals', 'small-animals', 'rabbit']].map(([t, h, ic]) => `<a href="#${h}"><span class="ic">${icon(ic)}</span>${t}</a>`).join('')}</div></div></section>
-
-  <section class="sec"><div class="wrap"><h2 class="h3" style="margin-bottom:12px">Houdini Pets: an online pet store for dogs and cats</h2>
-    <div class="seo">
-      <h3>Our story</h3><p>Houdini Pets started with one simple idea: pet parents should find good food, sturdy toys and honest advice in one place, without running between shops.</p>
-      <h3>Why shop with us</h3><p>Every product is picked for quality and checked for safety. Prices are fair, delivery is quick, and returns within 7 days are free.</p>
-      <h3>One stop for everything they need</h3><p>Dry and wet food, fresh meals, treats, beds, toys, collars, harnesses, clothes, bowls, grooming kits and travel gear for dogs and cats.</p>
-      <h3>Pet services</h3><p>Book grooming or a vet visit at home, or visit a Houdini spa for a full day of pampering.</p>
-      <h3>Brands you can trust</h3><p>Our own Houdini ranges sit beside independent makers we have tested and love.</p>
-    </div></div></section>
-
-  <section class="sec"><div class="wrap">${secHead('Frequently asked questions')}${faqList(FAQS)}</div></section>`;
+  <section class="vision"><div class="wrap"><h2 class="h2">Our vision</h2><p class="sub">A happier, healthier life for every pet, and an easier day for every pet parent.</p>
+    <div class="vgrid">${[['bowl', 'Food and care you can trust', 'Shop food', 'c-dog-food'], ['brush', 'Grooming by trained hands', 'Book a spa', 'spa'], ['plus', 'Vet advice when you need it', 'Vet at home', 'spa-svc-vet'], ['heart', 'A home for every rescue', 'Adopt a pet', 'adopt'], ['spark', 'Meals for street animals', 'Houdini Foundation', 'foundation']].map(([ic, t, l, h]) => `<div class="vi"><span class="vc">${icon(ic)}</span><p>${t}</p><a href="#${h}">${l}</a></div>`).join('')}</div>
+    <div class="vaw">${[1, 2, 3].map(() => `<span class="laurel">${icon('spark')}Award name</span>`).join('')}<span class="muted2">Your awards and press mentions go here.</span></div>
+  </div></section>`;
+}
+function homeSeo() {
+  return `<div class="wrap fseo">
+    <h3>Houdini Pets: a pet store for dogs and cats</h3><p>Welcome to Houdini Pets. We are pet parents too, and we built the shop we always wanted for our own dogs and cats.</p>
+    <h3>Find a Houdini store near you</h3><p>Sometimes you want to see a bed or try a harness before you buy. Our stores carry most of the range, and our team can help you pick. Use the store locator to find the closest one.</p>
+    <h3>Our story</h3><p>Houdini Pets started with one simple idea: pet parents should find good food, sturdy toys and honest advice in one place, without running between shops.</p>
+    <h3>Why Houdini Pets?</h3><p><b>Quality checked:</b> every product is tested for safety and quality before it reaches the shelf.<br><b>Pet people:</b> our team are pet parents and trained groomers.<br><b>Wide choice:</b> from fresh meals to puzzle toys, for every age and size.<br><b>Easy shopping:</b> order online or walk into a store, whichever suits your day.</p>
+    <h3>One stop for everything they need</h3><p>Dry and wet food, fresh meals, treats, beds, toys, collars, harnesses, clothes, bowls, grooming kits and travel gear, all in one place.</p>
+    <h3>Pet products</h3><p><b>For dogs:</b> food and treats for every life stage, beds, toys, walk gear and winter wear.<br><b>For cats:</b> food, treats, litter, scratchers, beds and toys.<br><b>For small animals:</b> food and bedding for rabbits, guinea pigs and birds.</p>
+    <h3>Pet services</h3><p>Book grooming or a vet visit at home, or visit a Houdini spa for a bath, trim and nail clip by trained groomers.</p>
+    <h3>Brands you can trust</h3><p>Our own Houdini, Houdini Kitchen, Houdini Bites and Meowdini ranges sit beside independent makers we have tested and love.</p>
+    <h3>FAQs</h3>${FAQS.slice(0, 5).map(([q, a], i) => `<p class="fq"><b>${i + 1}. ${esc(q)}</b><br>A: ${esc(a)}</p>`).join('')}
+  </div>`;
 }
 function awardsBand() {
   return `<section class="sec"><div class="wrap"><div class="band peach awards"><div><span class="kicker">Awards & recognition</span><h2 style="margin-top:10px">Loved by pet parents.</h2><p style="margin:10px 0 0">Your awards and press mentions go here.</p></div>
@@ -668,8 +695,9 @@ function render() {
     bnr.addEventListener('scroll', () => { const i = cur(); dots.forEach((d, j) => d.toggleAttribute('aria-current', i === j)); }, { passive: true });
     bnrTimer = setInterval(() => { if (document.hidden || !bnr.isConnected) return; const n = (cur() + 1) % dots.length; bnr.scrollTo?.({ left: bnr.clientWidth * n, behavior: 'smooth' }); }, 6000);
   }
+  $('#fseo').innerHTML = r.name === 'home' ? homeSeo() : '';
   if (r.name === 'spa') { const s = $('#f-svc'); if (s) s.value = SVC[spaPick].name; }
-  const top = { dogs: 'dogs', cats: 'cats', brands: 'brands', offers: 'offers', spa: 'spa', new: 'new', adopt: 'adopt', stores: 'stores', track: 'track' };
+  const top = { dogs: 'dogs', cats: 'cats', brands: 'brands', offers: 'offers', spa: 'spa', hub: 'hub', franchise: 'franchise' };
   const navKey = r.name === 'p' ? PID[r.arg]?.pet : r.name === 'c' ? groupOf(r.arg)?.pet : r.name === 's' ? SUBS[r.arg]?.pet : r.name === 'b' ? 'brands' : top[r.name];
   $$('[data-nav]').forEach(a => a.classList.toggle('act', a.dataset.nav === navKey));
   $$('[data-b]').forEach(a => a.classList.toggle('act', a.dataset.b === r.name));
@@ -686,6 +714,8 @@ document.addEventListener('click', e => {
   if (t.parentElement?.classList.contains('acc') && t.tagName === 'BUTTON') { t.parentElement.classList.toggle('open'); return; }
   if (d.wish) { e.preventDefault(); toggleWish(d.wish); return; }
   if (d.add) { addToCart(d.add); return; }
+  if (d.sdir) { const b = $('#bnr'), n = $$('[data-slide]').length, i = (Math.round(b.scrollLeft / (b.clientWidth || 1)) + +d.sdir + n) % n; b.scrollTo ? b.scrollTo({ left: b.clientWidth * i, behavior: 'smooth' }) : (b.scrollLeft = b.clientWidth * i); return; }
+  if (d.copy) { navigator.clipboard?.writeText(d.copy).catch(() => {}); toast(`Code ${d.copy} copied`); return; }
   if (d.slide) { const b = $('#bnr'); b.scrollTo ? b.scrollTo({ left: b.clientWidth * +d.slide, behavior: 'smooth' }) : (b.scrollLeft = b.clientWidth * +d.slide); return; }
   if (d.quick) { quickTab = d.quick; $$('[data-quick]').forEach(b => b.setAttribute('aria-pressed', b.dataset.quick === quickTab)); $('[data-quick-box]').innerHTML = rail(quickItems(), p => card(p, { add: true })); return; }
   if (d.rail) { const s = $('#' + d.rail + ' .scroll'); s.scrollBy({ left: d.dir * s.clientWidth * .8, behavior: 'smooth' }); return; }
